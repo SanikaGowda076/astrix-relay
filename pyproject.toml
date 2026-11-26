@@ -1,0 +1,26 @@
+[project]
+name = "astrix-relay"
+version = "1.0.0"
+description = "ASTRIX Relay: AI-powered appointment booking platform backend"
+authors = [{ name = "Team ASTRIX" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13.0",
+    "httpx>=0.27.0",
+    "argon2-cffi>=23.1.0",
+    "pyjwt[crypto]>=2.8.0",
+    "python-multipart>=0.0.9",
+    "icalendar>=5.0.0",
+    "cryptography>=42.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"

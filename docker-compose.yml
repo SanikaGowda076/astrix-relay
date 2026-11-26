@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: astrix-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: astrix_relay
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d astrix_relay"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: astrix-api
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock_clinic:
+        condition: service_started
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://postgres:postgrespassword@postgres:5432/astrix_relay
+      MOCK_CLINIC_BASE_URL: http://mock_clinic:8001
+      ENABLE_DEMO_MODE: "true"
+      SECRET_KEY: astrix_relay_secure_development_secret_key_32bytes_long
+      CONNECTOR_ENCRYPTION_KEY: K1y5e0R_8u0N4nQzC6z7bW3c8rX9u2vA4s7t1w==
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python scripts/seed.py &&
+             uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
+
+  worker:
+    build: .
+    container_name: astrix-worker
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://postgres:postgrespassword@postgres:5432/astrix_relay
+      ENABLE_DEMO_MODE: "true"
+    command: python -m backend.app.workers.runner
+
+  mock_clinic:
+    build: .
+    container_name: astrix-mock-clinic
+    restart: always
+    ports:
+      - "8001:8001"
+    command: uvicorn mock_clinic.main:app --host 0.0.0.0 --port 8001
+
+volumes:
+  postgres_data:
