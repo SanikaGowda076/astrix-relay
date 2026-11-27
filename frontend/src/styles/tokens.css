@@ -1,0 +1,46 @@
+:root {
+  /* Surfaces: soft mist teal canvas (#EAF4F4) & light aqua cards (#F6FBFB) */
+  --color-canvas: #eaf4f4;
+  --color-surface: #f6fbfb;
+  --color-surface-muted: #dceeee;
+  --color-skeleton: #d3e7e7;
+
+  /* Borders & Deep Slate Ink */
+  --color-border: #cfe3e3;
+  --color-border-strong: #b4d1d1;
+  --color-ink: #12343b;
+  --color-ink-muted: #3e5c62;
+  --color-ink-subtle: #4d6c72;
+
+  /* Primary Teal (#0F766E) & Hover (#0B5F59) */
+  --color-accent: #0f766e;
+  --color-accent-hover: #0b5f59;
+  --color-accent-active: #084a45;
+  --color-accent-soft: #dff1ef;
+  --color-accent-border: #a6d3cf;
+
+  /* Warm Sand Highlight (#E9D8B4) for small badges/accents */
+  --color-sand: #e9d8b4;
+  --color-sand-soft: #f3ebd7;
+  --color-sand-border: #d8c294;
+
+  /* Clinical Status Tones */
+  --color-success: #2f855a;
+  --color-success-soft: #e3f3eb;
+  --color-success-border: #add8c2;
+
+  --color-warning: #b7791f;
+  --color-warning-soft: #f7eedf;
+  --color-warning-border: #e1c598;
+
+  --color-danger: #c53030;
+  --color-danger-soft: #fae9e9;
+  --color-danger-border: #e6b6b6;
+
+  /* Consistent Radii */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+
+  --focus-ring: rgba(15, 118, 110, 0.35);
+}
