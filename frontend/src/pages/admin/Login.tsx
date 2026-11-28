@@ -38,9 +38,9 @@ export function Login() {
   return (
     <PublicLayout pageTitle="Staff Sign In">
       <div className="mx-auto max-w-md px-4 py-12">
-        <div className="rounded-[12px] border border-border bg-surface p-6 space-y-5 shadow-card">
+        <div className="rounded-[14px] glass-surface p-6 space-y-5">
           <div className="space-y-1.5">
-            <div className="h-9 w-9 rounded-[6px] border border-accent-border bg-accent-soft text-accent flex items-center justify-center">
+            <div className="h-9 w-9 rounded-full border border-accent-border bg-[#DCEEF5] text-accent flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <h1 className="font-serif text-xl font-semibold text-ink">Clinic Staff Sign In</h1>
@@ -71,7 +71,7 @@ export function Login() {
             {error && (
               <p
                 role="alert"
-                className="rounded-[6px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
+                className="rounded-[14px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
               >
                 {error}
               </p>
@@ -82,12 +82,12 @@ export function Login() {
             </Button>
           </form>
 
-          <div className="rounded-[6px] border border-border bg-canvas text-xs">
+          <div className="rounded-[14px] border border-divider bg-white/55 text-xs">
             <button
               type="button"
               aria-expanded={showDemoCreds}
               onClick={() => setShowDemoCreds((prev) => !prev)}
-              className="w-full px-3 py-2.5 flex items-center justify-between text-left font-medium text-ink hover:bg-surface-muted/60 rounded-[6px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full px-3 py-2.5 flex items-center justify-between text-left font-medium text-ink hover:bg-white/70 rounded-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Demo credentials</span>
               {showDemoCreds ? (
@@ -97,14 +97,14 @@ export function Login() {
               )}
             </button>
             {showDemoCreds && (
-              <div className="px-3 pb-3 pt-1 space-y-1.5 border-t border-border">
+              <div className="px-3 pb-3 pt-1 space-y-1.5 border-t border-divider">
                 <button
                   type="button"
                   onClick={() => {
                     setEmail('admin@smilecare.com');
                     setPassword('SmileCareAdmin2026!');
                   }}
-                  className="w-full text-left rounded-[6px] border border-border bg-surface px-2.5 py-1.5 hover:border-border-strong transition-colors"
+                  className="w-full text-left rounded-[14px] border border-divider bg-white/80 px-2.5 py-1.5 hover:border-accent-border transition-colors"
                 >
                   <span className="font-medium text-ink">SmileCare Owner:</span>{' '}
                   <span className="font-mono text-ink-muted">admin@smilecare.com</span>
@@ -115,7 +115,7 @@ export function Login() {
                     setEmail('admin@harbourclinic.com');
                     setPassword('HarbourAdmin2026!');
                   }}
-                  className="w-full text-left rounded-[6px] border border-border bg-surface px-2.5 py-1.5 hover:border-border-strong transition-colors"
+                  className="w-full text-left rounded-[14px] border border-divider bg-white/80 px-2.5 py-1.5 hover:border-accent-border transition-colors"
                 >
                   <span className="font-medium text-ink">Harbour Admin:</span>{' '}
                   <span className="font-mono text-ink-muted">admin@harbourclinic.com</span>

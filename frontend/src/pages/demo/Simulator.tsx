@@ -512,7 +512,7 @@ export function Simulator() {
     <PublicLayout pageTitle="Demo Simulator">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
         {/* Stage Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-divider pb-5">
           <div>
             <Badge tone="accent" dot>
               Live Stage Simulator · /api/v1/demo
@@ -534,7 +534,7 @@ export function Simulator() {
               onChange={(e) =>
                 setClinicSlug(e.target.value as 'smilecare-dental' | 'harbour-family')
               }
-              className="h-9 rounded-[6px] border border-border-strong bg-surface px-3 text-xs font-medium text-ink"
+              className="h-9 rounded-[14px] glass-input px-3 text-xs font-medium text-ink"
             >
               <option value="smilecare-dental">SmileCare Dental</option>
               <option value="harbour-family">Harbour Family Clinic</option>
@@ -577,11 +577,11 @@ export function Simulator() {
                   disabled={running}
                   onClick={() => setSelectedScenario(sc.id)}
                   className={cn(
-                    'w-full text-left rounded-[8px] border p-4 transition-colors space-y-1.5',
+                    'w-full text-left rounded-[14px] glass-surface p-4 transition-colors space-y-1.5',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                     active
-                      ? 'border-accent bg-accent-soft/55'
-                      : 'border-border bg-surface hover:border-border-strong',
+                      ? 'border-accent bg-[#DCEEF5]/80'
+                      : 'hover:border-accent-border',
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -589,7 +589,7 @@ export function Simulator() {
                       <Icon className={cn('w-4 h-4', active ? 'text-accent' : 'text-ink-muted')} />
                       <span>{sc.title}</span>
                     </span>
-                    <span className="font-mono text-[10px] rounded-[4px] border border-border bg-canvas px-1.5 py-0.5 text-ink-subtle">
+                    <span className="font-mono text-[10px] rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent">
                       {sc.tag}
                     </span>
                   </div>
@@ -601,8 +601,8 @@ export function Simulator() {
 
           {/* Live Execution Timeline */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="rounded-[8px] border border-border bg-surface p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-border pb-3">
+            <div className="rounded-[14px] glass-surface p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-divider pb-3">
                 <div>
                   <h2 className="font-serif text-lg font-semibold text-ink">
                     Live Execution Timeline
@@ -658,16 +658,16 @@ export function Simulator() {
                     <li
                       key={step.id}
                       className={cn(
-                        'rounded-[6px] border p-3.5 space-y-2 transition-colors',
+                        'rounded-[14px] border p-3.5 space-y-2 transition-colors',
                         step.status === 'running'
-                          ? 'border-accent bg-accent-soft/45'
+                          ? 'border-accent bg-[#DCEEF5]/75'
                           : step.status === 'passed'
-                            ? 'border-success bg-success-soft'
+                            ? 'border-success-border bg-success-soft'
                             : step.status === 'blocked'
-                              ? 'border-warning-border bg-warning-soft/45'
+                              ? 'border-warning-border bg-warning-soft'
                               : step.status === 'failed'
-                                ? 'border-danger-border bg-danger-soft/45'
-                                : 'border-border bg-canvas',
+                                ? 'border-danger-border bg-danger-soft'
+                                : 'border-divider bg-white/55',
                       )}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -711,7 +711,7 @@ export function Simulator() {
                       </div>
 
                       {step.details && (
-                        <pre className="rounded-[6px] border border-border bg-canvas p-2.5 font-mono text-[10px] text-ink overflow-x-auto leading-relaxed">
+                        <pre className="rounded-[14px] border border-divider bg-white/75 p-2.5 font-mono text-[10px] text-ink overflow-x-auto leading-relaxed">
                           {JSON.stringify(step.details, null, 2)}
                         </pre>
                       )}
@@ -722,11 +722,11 @@ export function Simulator() {
             </div>
 
             {rawSimulatorOutput && (
-              <div className="rounded-[8px] border border-border bg-surface p-4 space-y-2">
+              <div className="rounded-[14px] glass-surface p-4 space-y-2">
                 <p className="text-xs font-semibold text-ink">
                   Raw <code className="font-mono">/api/v1/demo</code> Payload
                 </p>
-                <pre className="rounded-[6px] border border-border bg-canvas p-3 font-mono text-[11px] text-ink overflow-x-auto leading-relaxed">
+                <pre className="rounded-[14px] border border-divider bg-white/75 p-3 font-mono text-[11px] text-ink overflow-x-auto leading-relaxed">
                   {JSON.stringify(rawSimulatorOutput, null, 2)}
                 </pre>
               </div>

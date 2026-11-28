@@ -32,6 +32,34 @@ function formatLanguages(languages: string): string {
     .join(', ');
 }
 
+function getServiceMedia(
+  clinicSlug: string,
+  serviceName: string,
+): { src: string; alt: string } {
+  const isDental =
+    clinicSlug.toLowerCase().includes('dental') ||
+    /(dental|tooth|teeth|root|crown|clean)/i.test(serviceName);
+  if (!isDental) {
+    return { src: '/images/general-clinic.jpg', alt: 'General health consultation' };
+  }
+  if (/(clean|scaling|polish|hygiene)/i.test(serviceName)) {
+    return { src: '/images/dental-care.jpg', alt: 'Comprehensive dental cleaning' };
+  }
+  return { src: '/images/dental-cleaning.jpg', alt: 'Root canal consultation and therapy' };
+}
+
+function getDoctorPhoto(clinicSlug: string, publicId: string, name: string, specialization: string): string {
+  const pid = publicId.toLowerCase();
+  const n = name.toLowerCase();
+  if (pid.includes('aarav') || n.includes('aarav')) return '/images/doctor-aarav.jpg';
+  if (pid.includes('ananya') || n.includes('ananya')) return '/images/doctor-ananya.jpg';
+  if (pid.includes('vikram') || n.includes('vikram')) return '/images/doctor-vikram.jpg';
+  const isDental =
+    clinicSlug.toLowerCase().includes('dental') ||
+    /(dent|ortho|endo|prostho)/i.test(specialization);
+  return isDental ? '/images/doctor-aarav.jpg' : '/images/doctor-vikram.jpg';
+}
+
 export function ClinicPublic() {
   const { slug = FEATURED_CLINIC_SLUGS[0] } = useParams<{ slug: string }>();
 
@@ -62,10 +90,10 @@ export function ClinicPublic() {
               <Link
                 key={itemSlug}
                 to={`/clinics/${itemSlug}`}
-                className={`rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                   itemSlug === slug
-                    ? 'border-accent-border bg-accent-soft text-accent'
-                    : 'border-border bg-surface text-ink-muted hover:text-ink hover:border-border-strong'
+                    ? 'border-accent-border bg-[#DCEEF5] text-accent'
+                    : 'border-border bg-surface backdrop-blur-[12px] text-ink-muted hover:text-ink hover:border-accent-border'
                 }`}
               >
                 {CLINIC_DISPLAY_NAMES[itemSlug] ?? itemSlug}
@@ -83,7 +111,7 @@ export function ClinicPublic() {
             </div>
           </div>
         ) : clinicQuery.isError || !clinic ? (
-          <div className="rounded-[8px] border border-border bg-surface p-8 space-y-3">
+          <div className="rounded-[14px] glass-surface p-8 space-y-3">
             <h1 className="font-serif text-xl font-semibold text-ink">
               Clinic &ldquo;{slug}&rdquo; not found
             </h1>
@@ -101,22 +129,22 @@ export function ClinicPublic() {
         ) : (
           <>
             {/* Clinic Details Header */}
-            <section className="rounded-[12px] border border-border bg-surface p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-card">
+            <section className="rounded-[14px] glass-surface p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-start gap-4 min-w-0">
                 <img
                   src={
                     clinic.slug.toLowerCase().includes('dental') ||
                     clinic.name.toLowerCase().includes('dental')
                       ? '/images/dental-clinic-interior.jpg'
-                      : '/images/general-clinic.jpg'
+                      : '/images/clinic-lounge.jpg'
                   }
                   alt={
                     clinic.slug.toLowerCase().includes('dental') ||
                     clinic.name.toLowerCase().includes('dental')
-                      ? 'Clean dental clinic treatment room'
-                      : 'Family medical clinic consultation'
+                      ? 'SmileCare dental clinic treatment room'
+                      : 'Harbour Family clinic reception lounge'
                   }
-                  className="hidden sm:block w-28 h-20 rounded-[10px] object-cover border border-border shrink-0"
+                  className="hidden sm:block w-28 h-20 rounded-[14px] object-cover border border-border shrink-0"
                 />
                 <div className="space-y-2.5 min-w-0">
                   <div className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
@@ -166,15 +194,13 @@ export function ClinicPublic() {
                 <h2 className="font-serif text-lg font-semibold text-ink">Services Catalog</h2>
 
                 {services.length === 0 ? (
-                  <div className="rounded-[12px] border border-border bg-surface p-5 text-xs text-ink-muted shadow-card">
+                  <div className="rounded-[14px] glass-surface p-5 text-xs text-ink-muted">
                     No active services published for this clinic.
                   </div>
                 ) : (
-                  <div className="divide-y divide-border rounded-[12px] border border-border bg-surface overflow-hidden shadow-card">
+                  <div className="divide-y divide-divider rounded-[14px] glass-surface overflow-hidden">
                     {services.map((srv) => {
-                      const isDentalSrv =
-                        clinic.slug.toLowerCase().includes('dental') ||
-                        /(dental|tooth|teeth|root|crown|clean)/i.test(srv.name);
+                      const srvMedia = getServiceMedia(clinic.slug, srv.name);
                       return (
                         <div
                           key={srv.id}
@@ -182,15 +208,9 @@ export function ClinicPublic() {
                         >
                           <div className="flex items-start gap-3 min-w-0">
                             <img
-                              src={
-                                isDentalSrv ? '/images/dental-care.jpg' : '/images/general-clinic.jpg'
-                              }
-                              alt={
-                                isDentalSrv
-                                  ? 'Dental care and tooth scan review'
-                                  : 'General clinic medical service'
-                              }
-                              className="w-14 h-14 rounded-[10px] object-cover border border-border shrink-0"
+                              src={srvMedia.src}
+                              alt={srvMedia.alt}
+                              className="w-14 h-14 rounded-[14px] object-cover object-top border border-border shrink-0"
                             />
                             <div className="space-y-1 min-w-0">
                               <h3 className="text-sm font-semibold text-ink">{srv.name}</h3>
@@ -225,30 +245,29 @@ export function ClinicPublic() {
                 <h2 className="font-serif text-lg font-semibold text-ink">Clinicians</h2>
 
                 {doctors.length === 0 ? (
-                  <div className="rounded-[12px] border border-border bg-surface p-5 text-xs text-ink-muted shadow-card">
+                  <div className="rounded-[14px] glass-surface p-5 text-xs text-ink-muted">
                     No clinicians listed.
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {doctors.map((doc) => {
-                      const isDentalDoc =
-                        clinic.slug.toLowerCase().includes('dental') ||
-                        /(dent|ortho|endo|prostho)/i.test(doc.specialization);
+                      const docPhoto = getDoctorPhoto(
+                        clinic.slug,
+                        doc.public_id,
+                        doc.name,
+                        doc.specialization,
+                      );
                       return (
                         <div
                           key={doc.id}
-                          className="rounded-[12px] border border-border bg-surface p-4 space-y-2 shadow-card"
+                          className="rounded-[14px] glass-surface p-4 space-y-2"
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div className="flex items-start gap-2.5">
                               <img
-                                src={
-                                  isDentalDoc
-                                    ? '/images/dentist-patient.jpg'
-                                    : '/images/general-clinic.jpg'
-                                }
+                                src={docPhoto}
                                 alt={`${doc.name} — ${doc.specialization}`}
-                                className="h-10 w-10 rounded-[10px] object-cover object-top border border-border shrink-0"
+                                className="h-10 w-10 rounded-[14px] object-cover object-top ring-1 ring-accent shrink-0"
                               />
                               <div>
                                 <h3 className="text-sm font-semibold text-ink">{doc.name}</h3>

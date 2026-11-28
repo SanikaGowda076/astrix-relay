@@ -11,9 +11,9 @@ export interface BadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: 'bg-surface-muted text-ink-muted border-border',
-  primary: 'bg-accent-soft text-accent border-accent-border',
-  accent: 'bg-sand/75 text-ink border-sand-border',
+  neutral: 'bg-[#DCEEF5] text-ink-muted border-accent-border',
+  primary: 'bg-[#DCEEF5] text-accent border-accent-border',
+  accent: 'bg-[#DCEEF5] text-accent border-accent-border',
   success: 'bg-success-soft text-success border-success-border',
   warning: 'bg-warning-soft text-warning border-warning-border',
   danger: 'bg-danger-soft text-danger border-danger-border',
@@ -32,7 +32,7 @@ export function Badge({ children, tone = 'neutral', className, dot = false }: Ba
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-[10px] border px-2 py-0.5 text-[11px] font-medium leading-tight whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium leading-tight whitespace-nowrap',
         toneClasses[tone],
         className,
       )}

@@ -27,10 +27,10 @@ export function Toast({
 }) {
   const tone = toast.tone || 'info';
   const styles: Record<ToastTone, string> = {
-    success: 'border-success-border bg-surface text-ink',
-    error: 'border-danger-border bg-surface text-ink',
-    warning: 'border-warning-border bg-surface text-ink',
-    info: 'border-border-strong bg-surface text-ink',
+    success: 'border-success-border glass-surface text-ink',
+    error: 'border-danger-border glass-surface text-ink',
+    warning: 'border-warning-border glass-surface text-ink',
+    info: 'glass-surface text-ink',
   };
 
   const iconTone: Record<ToastTone, string> = {
@@ -53,7 +53,7 @@ export function Toast({
     <div
       role="status"
       className={cn(
-        'pointer-events-auto flex items-start gap-2.5 rounded-[8px] border p-3 shadow-elevated min-w-[280px] max-w-sm',
+        'pointer-events-auto flex items-start gap-2.5 rounded-[14px] border p-3 shadow-elevated min-w-[280px] max-w-sm',
         styles[tone],
       )}
     >
@@ -67,7 +67,7 @@ export function Toast({
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
-        className="p-0.5 rounded-[4px] text-ink-subtle hover:text-ink hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="p-0.5 rounded-[10px] text-ink-subtle hover:text-ink hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         aria-label="Dismiss notification"
       >
         <X className="w-3.5 h-3.5" />

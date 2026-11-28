@@ -87,7 +87,7 @@ export function CancelDialog({
         {quoteMutation.isPending ? (
           <Skeleton className="h-28 w-full" />
         ) : quote ? (
-          <div className="rounded-[8px] border border-border bg-canvas p-3.5 space-y-2 text-xs">
+          <div className="rounded-[14px] border border-divider bg-white/55 p-3.5 space-y-2 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-ink-muted">Refund Eligibility</span>
               <Badge tone={quote.eligible_for_refund ? 'success' : 'warning'} dot>
@@ -106,19 +106,19 @@ export function CancelDialog({
                 {formatMoney(retainedFeeMinor, quote.currency)}
               </span>
             </div>
-            <div className="flex items-center justify-between border-t border-border pt-2">
+            <div className="flex items-center justify-between border-t border-divider pt-2">
               <span className="font-semibold text-ink">Refund Amount</span>
               <span className="font-semibold text-success">
                 {formatMoney(quote.refund_amount_minor, quote.currency)}
               </span>
             </div>
-            <p className="text-ink-muted pt-1 border-t border-border leading-relaxed">
+            <p className="text-ink-muted pt-1 border-t border-divider leading-relaxed">
               {quote.explanation}
             </p>
           </div>
         ) : null}
 
-        <div className="rounded-[6px] border border-warning-border bg-warning-soft p-3 flex items-start gap-2 text-xs text-ink">
+        <div className="rounded-[14px] border border-warning-border bg-warning-soft p-3 flex items-start gap-2 text-xs text-ink">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-warning" />
           <span className="text-ink-muted">
             Confirming releases your reserved clinic slot immediately and initiates any eligible
@@ -135,7 +135,7 @@ export function CancelDialog({
         {error && (
           <p
             role="alert"
-            className="rounded-[6px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
+            className="rounded-[14px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
           >
             {error}
           </p>

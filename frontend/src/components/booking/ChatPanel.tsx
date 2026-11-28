@@ -45,11 +45,11 @@ export const ChatPanel = React.memo(function ChatPanel({
   };
 
   return (
-    <div className="rounded-[12px] border border-border bg-surface flex flex-col overflow-hidden lg:min-h-[520px]">
-      <div className="px-4 py-3 border-b border-border bg-surface flex items-center justify-between gap-2">
+    <div className="rounded-[14px] glass-surface flex flex-col overflow-hidden lg:min-h-[520px]">
+      <div className="px-4 py-3 border-b border-divider bg-white/40 flex items-center justify-between gap-2">
         <h2 className="font-serif text-base font-semibold text-ink">Booking Assistant</h2>
 
-        <div className="flex items-center gap-1 rounded-[6px] border border-border bg-canvas px-1.5 py-0.5 text-[11px]">
+        <div className="flex items-center gap-1 rounded-[14px] glass-input px-2 py-0.5 text-[11px]">
           <Languages className="w-3 h-3 text-ink-muted" />
           <select
             aria-label="Language"
@@ -65,7 +65,7 @@ export const ChatPanel = React.memo(function ChatPanel({
       </div>
 
       {!isConsentGiven && (
-        <div className="m-3 rounded-[8px] border border-accent-border bg-accent-soft p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="m-3 rounded-[14px] border border-accent-border bg-[#DCEEF5]/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-2 text-xs text-ink">
             <ShieldCheck className="w-4 h-4 text-accent shrink-0 mt-0.5" />
             <p className="text-ink-muted">
@@ -85,7 +85,7 @@ export const ChatPanel = React.memo(function ChatPanel({
 
       <div
         ref={scrollRef}
-        className="flex-1 min-h-[240px] max-h-[420px] overflow-y-auto p-4 space-y-3 bg-canvas scrollbar-thin"
+        className="flex-1 min-h-[240px] max-h-[420px] overflow-y-auto p-4 space-y-3 bg-white/25 scrollbar-thin"
       >
         {messages.map((msg) => (
           <MessageBubble key={msg.id} message={msg} />
@@ -93,10 +93,10 @@ export const ChatPanel = React.memo(function ChatPanel({
 
         {sending && (
           <div className="flex gap-2.5 justify-start" aria-live="polite">
-            <div className="h-7 w-7 rounded-[6px] border border-accent-border bg-accent-soft text-accent flex items-center justify-center shrink-0 mt-0.5">
+            <div className="h-7 w-7 rounded-full border border-accent-border bg-[#DCEEF5] text-accent flex items-center justify-center shrink-0 mt-0.5">
               <Bot className="w-3.5 h-3.5" />
             </div>
-            <div className="rounded-[8px] px-3.5 py-2.5 border border-border bg-surface text-xs text-ink-muted inline-flex items-center gap-2">
+            <div className="rounded-[14px] px-3.5 py-2.5 border border-border bg-white/80 text-xs text-ink-muted inline-flex items-center gap-2 shadow-sm">
               <span className="inline-flex items-center gap-1" aria-hidden="true">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent/70 animate-pulse" />
                 <span className="h-1.5 w-1.5 rounded-full bg-accent/70 animate-pulse [animation-delay:150ms]" />
@@ -108,7 +108,7 @@ export const ChatPanel = React.memo(function ChatPanel({
         )}
       </div>
 
-      <div className="mt-auto border-t border-border bg-surface p-3.5 space-y-2">
+      <div className="mt-auto border-t border-divider bg-white/40 p-3.5 space-y-2">
         <div className="flex flex-wrap gap-1.5">
           {EXAMPLE_PROMPTS.map((prompt) => (
             <button
@@ -116,7 +116,7 @@ export const ChatPanel = React.memo(function ChatPanel({
               type="button"
               disabled={sending}
               onClick={() => onSendMessage(prompt)}
-              className="rounded-[6px] border border-border bg-canvas px-2.5 py-1 text-[11px] leading-snug text-ink-muted hover:text-ink hover:border-border-strong disabled:opacity-45 transition-colors"
+              className="rounded-full border border-accent-border bg-[#DCEEF5]/75 px-3 py-1 text-[11px] leading-snug text-ink-muted hover:text-ink hover:bg-[#DCEEF5] disabled:opacity-45 transition-colors"
             >
               {prompt}
             </button>
@@ -129,7 +129,7 @@ export const ChatPanel = React.memo(function ChatPanel({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="e.g. Dentist Thursday evening, under Rs 600..."
-            className="flex-1 h-10 rounded-[6px] border border-border-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
+            className="flex-1 h-10 rounded-[14px] glass-input px-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
           />
           <Button
             type="submit"

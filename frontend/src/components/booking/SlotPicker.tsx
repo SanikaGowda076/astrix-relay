@@ -65,10 +65,10 @@ export function SlotPicker({
             <div
               key={slot.slot_token}
               className={cn(
-                'rounded-[8px] border bg-surface p-3 flex flex-col justify-between gap-2.5 transition-colors',
+                'rounded-[14px] glass-surface p-3 flex flex-col justify-between gap-2.5 transition-colors',
                 isCurrentlyHeld || isSelected
-                  ? 'border-accent bg-accent-soft/35'
-                  : 'border-border hover:border-border-strong',
+                  ? 'border-accent bg-[#DCEEF5]/70'
+                  : 'hover:border-accent-border',
               )}
             >
               <div className="space-y-1">

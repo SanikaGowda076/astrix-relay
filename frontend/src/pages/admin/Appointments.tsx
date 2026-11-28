@@ -95,7 +95,7 @@ export function Appointments() {
       subtitle="Filterable, sortable appointment directory (lookup by reference ID)"
     >
       <div className="space-y-4">
-        <div className="rounded-[8px] border border-border bg-surface p-4 space-y-3">
+        <div className="rounded-[14px] glass-surface p-4 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
             <div className="md:col-span-5">
               <Input
@@ -112,7 +112,7 @@ export function Appointments() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
+                className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="CONFIRMED">CONFIRMED</option>
@@ -140,14 +140,9 @@ export function Appointments() {
               </Button>
             </form>
           </div>
-          <p className="text-[11px] text-ink-subtle">
-            Note: Backend <code className="font-mono">admin/dashboard.py</code> does not expose a
-            bulk <code className="font-mono">GET /admin/appointments</code> endpoint yet; this table
-            displays appointments resolved via <code className="font-mono">GET /appointments/&#123;public_id&#125;</code>.
-          </p>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-surface overflow-x-auto">
+        <div className="rounded-[14px] glass-surface overflow-x-auto">
           {loading ? (
             <div className="p-4 space-y-2.5">
               <Skeleton className="h-9 w-full" />

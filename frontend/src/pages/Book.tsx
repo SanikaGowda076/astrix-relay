@@ -618,7 +618,7 @@ export function Book() {
           <select
             value={selectedServiceId}
             onChange={(e) => setSelectedServiceId(e.target.value)}
-            className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
+            className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
           >
             {services.map((s) => (
               <option key={s.id} value={s.id}>
@@ -633,7 +633,7 @@ export function Book() {
           <select
             value={selectedDoctorId}
             onChange={(e) => setSelectedDoctorId(e.target.value)}
-            className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
+            className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
           >
             <option value="">Any eligible doctor</option>
             {doctors.map((d) => (
@@ -661,7 +661,7 @@ export function Book() {
           onChange={(e) => setMaxBudgetMajor(e.target.value)}
         />
 
-        <label className="flex items-center gap-2 h-9 px-3 rounded-[6px] border border-border bg-surface text-xs font-medium text-ink cursor-pointer">
+        <label className="flex items-center gap-2 h-9 px-3 rounded-[14px] glass-input text-xs font-medium text-ink cursor-pointer">
           <input
             type="checkbox"
             checked={wheelchairOnly}
@@ -782,7 +782,7 @@ export function Book() {
         {sessionError && (
           <div
             role="alert"
-            className="rounded-[12px] border border-danger-border bg-danger-soft px-4 py-3 text-xs text-danger"
+            className="rounded-[14px] border border-danger-border bg-danger-soft backdrop-blur-[12px] px-4 py-3 text-xs text-danger shadow-sm"
           >
             {sessionError}
           </div>
@@ -790,23 +790,23 @@ export function Book() {
 
         {!isConsented ? (
           <div className="flex-1 flex items-center justify-center py-6">
-            <div className="w-full max-w-[560px] rounded-[12px] border border-border bg-surface p-6 sm:p-8 text-center space-y-5 shadow-card">
-              <div className="mx-auto h-10 w-10 rounded-[10px] border border-accent-border bg-accent-soft text-accent flex items-center justify-center">
+            <div className="w-full max-w-[560px] rounded-[14px] glass-surface p-6 sm:p-8 text-center space-y-5">
+              <div className="mx-auto h-10 w-10 rounded-full border border-accent-border bg-[#DCEEF5] text-accent flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5" />
               </div>
 
               <img
                 src={
                   clinicSlug.toLowerCase().includes('dental')
-                    ? '/images/dentist-patient.jpg'
-                    : '/images/general-clinic.jpg'
+                    ? '/images/smilecare-consent-banner.jpg'
+                    : '/images/clinic-lounge.jpg'
                 }
                 alt={
                   clinicSlug.toLowerCase().includes('dental')
-                    ? 'Dentist consulting with patient'
-                    : 'Doctor consulting in general clinic'
+                    ? 'SmileCare Dental Clinic suite'
+                    : 'Harbour Family Clinic reception lounge'
                 }
-                className="w-full h-28 object-cover object-top rounded-[10px] border border-border"
+                className="w-full h-28 object-cover object-center rounded-[14px] border border-border"
               />
 
               <div className="space-y-2">
@@ -865,7 +865,7 @@ export function Book() {
             {safetyBlockedReply && (
               <div
                 role="alert"
-                className="rounded-[12px] border border-danger-border bg-danger-soft px-4 py-3 flex items-start gap-2.5 text-xs text-ink"
+                className="rounded-[14px] border border-danger-border bg-danger-soft backdrop-blur-[12px] px-4 py-3 flex items-start gap-2.5 text-xs text-ink shadow-sm"
               >
                 <AlertOctagon className="w-4 h-4 text-danger shrink-0 mt-0.5" />
                 <div>

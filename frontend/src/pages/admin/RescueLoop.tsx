@@ -158,7 +158,7 @@ export function RescueLoop() {
       subtitle="Failed, expired, and doctor-disrupted bookings with recovery attempts and outcomes"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-4 rounded-[8px] border border-border bg-surface p-5 space-y-4">
+        <div className="lg:col-span-4 rounded-[14px] glass-surface p-5 space-y-4">
           <div className="flex items-center gap-2">
             <LifeBuoy className="w-4 h-4 text-accent" />
             <h2 className="font-serif text-base font-semibold text-ink">
@@ -171,7 +171,7 @@ export function RescueLoop() {
             <select
               value={clinicSlug}
               onChange={(e) => setClinicSlug(e.target.value)}
-              className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink"
+              className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink"
             >
               <option value="smilecare-dental">SmileCare Dental</option>
               <option value="harbour-family">Harbour Family Clinic</option>
@@ -183,7 +183,7 @@ export function RescueLoop() {
             <select
               value={selectedDoctorId}
               onChange={(e) => setSelectedDoctorId(e.target.value)}
-              className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink"
+              className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink"
             >
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -208,7 +208,7 @@ export function RescueLoop() {
           </Button>
 
           {lastResult && (
-            <div className="rounded-[6px] border border-accent-border bg-accent-soft p-3 text-xs space-y-1 text-ink">
+            <div className="rounded-[14px] border border-accent-border bg-[#DCEEF5]/75 p-3 text-xs space-y-1 text-ink">
               <p className="font-semibold">Rescue Run Summary</p>
               <p className="text-ink-muted">Impacted appointments: {lastResult.impacted_count}</p>
               <p className="text-ink-muted">
@@ -218,7 +218,7 @@ export function RescueLoop() {
           )}
         </div>
 
-        <div className="lg:col-span-8 rounded-[8px] border border-border bg-surface p-5 space-y-4">
+        <div className="lg:col-span-8 rounded-[14px] glass-surface p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="font-serif text-base font-semibold text-ink">
@@ -240,11 +240,11 @@ export function RescueLoop() {
               <Skeleton className="h-10 w-full" />
             </div>
           ) : rescueCases.length === 0 ? (
-            <div className="rounded-[6px] border border-dashed border-border-strong bg-canvas p-8 text-center text-xs text-ink-muted">
+            <div className="rounded-[14px] border border-dashed border-accent-border bg-white/45 p-8 text-center text-xs text-ink-muted">
               No failed or disrupted bookings are currently in the rescue loop.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-[6px] border border-border">
+            <div className="overflow-x-auto rounded-[14px] border border-divider bg-white/50">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-border bg-canvas text-ink-muted">
                   <tr>

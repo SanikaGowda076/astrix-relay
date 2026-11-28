@@ -41,7 +41,7 @@ export function Confirmation() {
             <Skeleton className="h-52 w-full" />
           </div>
         ) : isError || !appointment ? (
-          <div className="rounded-[8px] border border-border bg-surface p-8 text-center space-y-3">
+          <div className="rounded-[14px] glass-surface p-8 text-center space-y-3">
             <h1 className="font-serif text-xl font-semibold text-ink">
               Appointment could not be loaded
             </h1>
@@ -56,9 +56,9 @@ export function Confirmation() {
           </div>
         ) : (
           <>
-            <div className="rounded-[12px] border border-success-border bg-success-soft p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
+            <div className="rounded-[14px] glass-surface border-success-border bg-success-soft p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="h-9 w-9 rounded-[6px] bg-success text-white flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-full bg-success text-white flex items-center justify-center shrink-0 shadow-sm">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -83,7 +83,7 @@ export function Confirmation() {
             </div>
 
             {/* Reference Number Banner */}
-            <div className="rounded-[8px] border border-border bg-surface p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-[14px] glass-surface p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] font-medium text-ink-subtle">
                   Appointment Reference Number

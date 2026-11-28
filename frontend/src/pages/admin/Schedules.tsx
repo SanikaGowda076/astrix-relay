@@ -87,21 +87,18 @@ export function Schedules() {
       subtitle="Clinician weekly schedules and emergency unavailability blocks"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 rounded-[8px] border border-border bg-surface p-5 space-y-4">
+        <div className="lg:col-span-8 rounded-[14px] glass-surface p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-serif text-base font-semibold text-ink">
                 Clinician Schedule Rules
               </h2>
-              <p className="text-xs text-ink-muted">
-                Seeded clinic hours (no separate <code className="font-mono">GET /admin/schedules</code>{' '}
-                route exposed in backend yet)
-              </p>
+              <p className="text-xs text-ink-muted">Seeded clinic hours</p>
             </div>
             <select
               value={clinicSlug}
               onChange={(e) => setClinicSlug(e.target.value)}
-              className="h-8 rounded-[6px] border border-border-strong bg-canvas px-2.5 text-xs font-medium text-ink"
+              className="h-8 rounded-[14px] glass-input px-2.5 text-xs font-medium text-ink"
             >
               <option value="smilecare-dental">smilecare-dental</option>
               <option value="harbour-family">harbour-family</option>
@@ -115,11 +112,11 @@ export function Schedules() {
               <Skeleton className="h-10 w-full" />
             </div>
           ) : sortedDoctors.length === 0 ? (
-            <div className="rounded-[6px] border border-dashed border-border-strong bg-canvas p-8 text-center text-xs text-ink-muted">
+            <div className="rounded-[14px] border border-dashed border-accent-border bg-white/45 p-8 text-center text-xs text-ink-muted">
               No clinicians found for {clinicSlug}.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-[6px] border border-border">
+            <div className="overflow-x-auto rounded-[14px] border border-divider bg-white/50">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-border bg-canvas text-ink-muted">
                   <tr>
@@ -178,7 +175,7 @@ export function Schedules() {
           )}
         </div>
 
-        <div className="lg:col-span-4 rounded-[8px] border border-border bg-surface p-5 space-y-4">
+        <div className="lg:col-span-4 rounded-[14px] glass-surface p-5 space-y-4">
           <div className="flex items-center gap-2">
             <CalendarOff className="w-4 h-4 text-danger" />
             <h2 className="font-serif text-base font-semibold text-ink">
@@ -191,7 +188,7 @@ export function Schedules() {
             <select
               value={selectedDoctorId}
               onChange={(e) => setSelectedDoctorId(e.target.value)}
-              className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
+              className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
             >
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>

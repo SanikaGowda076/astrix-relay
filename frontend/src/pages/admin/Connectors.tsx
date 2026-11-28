@@ -90,7 +90,7 @@ export function Connectors() {
       subtitle="Google Calendar & Mock Clinic EMR connection status and health verification"
     >
       <div className="space-y-5">
-        <div className="rounded-[8px] border border-border bg-surface p-5 space-y-4">
+        <div className="rounded-[14px] glass-surface p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Plug className="w-4 h-4 text-accent" />
@@ -126,7 +126,7 @@ export function Connectors() {
           </div>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-surface overflow-x-auto">
+        <div className="rounded-[14px] glass-surface overflow-x-auto">
           {auditQuery.isLoading ? (
             <div className="p-4 space-y-2.5">
               <Skeleton className="h-10 w-full" />

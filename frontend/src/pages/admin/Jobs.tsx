@@ -11,6 +11,42 @@ import { formatDateTime } from '@/lib/format';
 
 type SortKey = 'created_at' | 'event_type' | 'actor_type';
 
+function toSentenceCaseState(raw: string): string {
+  const words = raw.trim().replace(/_/g, ' ').toLowerCase();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : raw;
+}
+
+function formatActorLabel(actorType: string): string {
+  return actorType.toLowerCase() === 'system' ? 'System' : actorType;
+}
+
+function formatAuditDetails(details?: string | null): {
+  transition?: string;
+  reason?: string;
+  fallback: string;
+} {
+  if (!details) return { fallback: '—' };
+
+  const match = details.match(
+    /^From\s+([A-Z0-9_]+)\s+to\s+([A-Z0-9_]+)\s*\.?\s*(?:Reason:\s*(.*))?$/i,
+  );
+  if (match) {
+    const fromState = toSentenceCaseState(match[1]);
+    const toState = toSentenceCaseState(match[2]);
+    const reason = (match[3] || '').trim();
+    return {
+      transition: `${fromState} → ${toState}`,
+      reason: reason || undefined,
+      fallback: details,
+    };
+  }
+
+  const normalized = details.replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g, (token) =>
+    toSentenceCaseState(token),
+  );
+  return { fallback: normalized };
+}
+
 export function Jobs() {
   const clinicId = getActiveClinicId() || '';
   const healthQuery = useHealthReadyQuery();
@@ -38,12 +74,12 @@ export function Jobs() {
   return (
     <AdminLayout
       title="Background Worker & Outbox Telemetry"
-      subtitle="PostgreSQL FOR UPDATE SKIP LOCKED worker health and clinic event activity"
+      subtitle="Background worker status and recent booking activity"
     >
       <div className="space-y-4">
-        <div className="rounded-[8px] border border-border bg-surface p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-[14px] glass-surface p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-[6px] border border-accent-border bg-accent-soft text-accent flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full border border-accent-border bg-[#DCEEF5] text-accent flex items-center justify-center">
               <ServerCog className="w-4 h-4" />
             </div>
             <div>
@@ -60,10 +96,6 @@ export function Jobs() {
                   </Badge>
                 )}
               </div>
-              <p className="text-[11px] text-ink-muted mt-0.5">
-                Note: Backend does not expose <code className="font-mono">GET /admin/jobs</code>{' '}
-                yet; displaying recorded system/worker audit events below.
-              </p>
             </div>
           </div>
 
@@ -81,7 +113,7 @@ export function Jobs() {
           </Button>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-surface overflow-x-auto">
+        <div className="rounded-[14px] glass-surface overflow-x-auto">
           {auditQuery.isLoading ? (
             <div className="p-4 space-y-2.5">
               <Skeleton className="h-9 w-full" />
@@ -94,9 +126,9 @@ export function Jobs() {
             </div>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-border bg-canvas text-ink-muted">
+              <thead className="border-b border-divider bg-canvas text-ink-muted">
                 <tr>
-                  <th className="px-4 py-2.5 font-medium">
+                  <th className="px-4 py-2.5 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => toggleSort('created_at')}
@@ -106,7 +138,7 @@ export function Jobs() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="px-4 py-2.5 font-medium">
+                  <th className="px-4 py-2.5 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => toggleSort('event_type')}
@@ -116,7 +148,7 @@ export function Jobs() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="px-4 py-2.5 font-medium">
+                  <th className="px-4 py-2.5 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => toggleSort('actor_type')}
@@ -129,21 +161,51 @@ export function Jobs() {
                   <th className="px-4 py-2.5 font-medium">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
-                {workerEvents.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-canvas/60">
-                    <td className="px-4 py-3 font-mono text-ink-subtle whitespace-nowrap">
-                      {formatDateTime(ev.created_at)}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <Badge tone={statusTone(ev.event_type)}>{ev.event_type}</Badge>
-                    </td>
-                    <td className="px-4 py-3 font-mono text-ink whitespace-nowrap">
-                      {ev.actor_type}
-                    </td>
-                    <td className="px-4 py-3 text-ink-muted">{ev.details || '—'}</td>
-                  </tr>
-                ))}
+              <tbody className="divide-y divide-divider">
+                {workerEvents.map((ev) => {
+                  const parsed = formatAuditDetails(ev.details);
+                  const isTransition = ev.event_type === 'SESSION_STATE_TRANSITION';
+
+                  return (
+                    <tr key={ev.id} className="align-top hover:bg-canvas/60">
+                      <td className="px-4 py-3 font-mono text-ink-subtle whitespace-nowrap">
+                        {formatDateTime(ev.created_at)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        {isTransition ? (
+                          <span
+                            title={ev.event_type}
+                            className="font-medium text-ink"
+                          >
+                            Booking status changed
+                          </span>
+                        ) : (
+                          <span title={ev.event_type}>
+                            <Badge tone={statusTone(ev.event_type)}>{ev.event_type}</Badge>
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-ink font-medium whitespace-nowrap">
+                        {formatActorLabel(ev.actor_type)}
+                      </td>
+                      <td
+                        title={ev.details || undefined}
+                        className="px-4 py-3 min-w-[220px] max-w-md whitespace-normal break-words leading-snug"
+                      >
+                        {parsed.transition ? (
+                          <>
+                            <span className="font-medium text-ink">{parsed.transition}</span>
+                            {parsed.reason && (
+                              <span className="text-ink-muted"> · {parsed.reason}</span>
+                            )}
+                          </>
+                        ) : (
+                          <span className="text-ink-muted">{parsed.fallback}</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )}

@@ -50,7 +50,7 @@ export const StepRail = React.memo(function StepRail({
   return (
     <nav
       aria-label="Booking progress"
-      className="rounded-[12px] border border-border bg-surface px-4 py-2"
+      className="rounded-[14px] glass-surface px-4 py-2.5"
     >
       <ol className="flex items-center justify-between gap-2 overflow-x-auto scrollbar-thin">
         {STEPS.map((step, idx) => {
@@ -69,10 +69,10 @@ export const StepRail = React.memo(function StepRail({
                   className={cn(
                     'flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-semibold border transition-colors',
                     done
-                      ? 'bg-accent-soft border-accent text-accent'
+                      ? 'bg-accent border-accent text-white'
                       : active
-                        ? 'bg-accent border-accent text-white'
-                        : 'bg-canvas border-border text-ink-subtle',
+                        ? 'bg-[#0B4A63] border-[#0B4A63] text-white'
+                        : 'bg-[#D6E9F2] border-[#BBD9E7] text-ink-muted',
                   )}
                 >
                   {done ? <Check className="w-3 h-3" /> : idx + 1}
@@ -81,9 +81,9 @@ export const StepRail = React.memo(function StepRail({
                   className={cn(
                     'text-xs whitespace-nowrap',
                     active
-                      ? 'text-accent font-semibold'
+                      ? 'text-[#0B4A63] font-semibold'
                       : done
-                        ? 'text-ink font-medium'
+                        ? 'text-accent font-medium'
                         : 'text-ink-subtle font-medium',
                   )}
                 >
@@ -95,7 +95,7 @@ export const StepRail = React.memo(function StepRail({
                   aria-hidden="true"
                   className={cn(
                     'hidden sm:block h-px flex-1 min-w-[16px]',
-                    done ? 'bg-accent-border' : 'bg-border',
+                    done ? 'bg-accent/55' : 'bg-[#D6E9F2]',
                   )}
                 />
               )}

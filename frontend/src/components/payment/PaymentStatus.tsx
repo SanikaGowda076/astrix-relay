@@ -59,7 +59,7 @@ export function PaymentStatus({
     phase === 'success' ? 'Payment Verified' : phase === 'failed' ? 'Action / Recovery Needed' : 'Payment Pending';
 
   return (
-    <div className={cn('rounded-[12px] border p-5 space-y-3', containerTone[phase])}>
+    <div className={cn('rounded-[14px] glass-surface p-5 space-y-3', containerTone[phase])}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {phase === 'success' ? (
@@ -93,7 +93,7 @@ export function PaymentStatus({
       </div>
 
       {paymentStatus && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs bg-surface rounded-[6px] p-3 border border-border">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs bg-white/75 rounded-[14px] p-3 border border-divider">
           <div>
             <span className="text-ink-subtle block text-[11px]">Session State</span>
             <span className="font-mono font-medium text-ink">{paymentStatus.session_state}</span>
@@ -116,7 +116,7 @@ export function PaymentStatus({
       )}
 
       {errorMessage && (
-        <p className="rounded-[6px] border border-danger-border bg-surface px-3 py-2 text-xs text-danger">
+        <p className="rounded-[14px] border border-danger-border bg-white/80 px-3 py-2 text-xs text-danger">
           {errorMessage}
         </p>
       )}

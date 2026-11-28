@@ -8,24 +8,24 @@ export function Header() {
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'px-2.5 py-1.5 rounded-[6px] text-xs font-medium transition-colors whitespace-nowrap',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+      'px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80',
       isActive
-        ? 'bg-accent-soft text-accent border border-accent-border'
-        : 'text-ink-muted hover:text-ink hover:bg-surface-muted border border-transparent',
+        ? 'bg-white/20 text-white border border-white/35 backdrop-blur-sm'
+        : 'text-white/85 hover:text-white hover:bg-white/10 border border-transparent',
     );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface">
+    <header className="sticky top-0 z-30 border-b border-white/15 bg-header-gradient text-white shadow-sm">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link
           to="/"
-          className="flex items-center gap-2 rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0"
+          className="flex items-center gap-2 rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 shrink-0"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-[6px] bg-accent text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15 text-white border border-white/25 backdrop-blur-sm">
             <ShieldCheck className="h-4 w-4" />
           </div>
-          <span className="font-serif text-base font-semibold tracking-tight text-ink">
+          <span className="font-serif text-base font-semibold tracking-tight text-white">
             Astrix Relay
           </span>
         </Link>
@@ -54,11 +54,11 @@ export function Header() {
             to="/admin/login"
             className={({ isActive }) =>
               cn(
-                'ml-1 inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1.5 text-xs font-medium transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                'ml-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80',
                 isActive
-                  ? 'border-accent bg-accent text-white'
-                  : 'border-border-strong bg-surface text-ink hover:bg-surface-muted',
+                  ? 'border-white bg-white/25 text-white'
+                  : 'border-white/55 bg-transparent text-white hover:bg-white/15',
               )
             }
           >
@@ -71,7 +71,7 @@ export function Header() {
         <div className="flex sm:hidden items-center gap-1.5">
           <Link
             to="/book/smilecare-dental"
-            className="rounded-[6px] bg-accent px-2.5 py-1.5 text-xs font-medium text-white"
+            className="rounded-full bg-white/20 border border-white/30 px-3 py-1.5 text-xs font-medium text-white"
           >
             Book
           </Link>
@@ -80,7 +80,7 @@ export function Header() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-[6px] border border-border-strong bg-surface text-ink hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-white/50 bg-transparent text-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -90,7 +90,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="sm:hidden border-t border-border bg-surface px-4 py-3 flex flex-col gap-1.5"
+          className="sm:hidden border-t border-white/15 bg-header-gradient px-4 py-3 flex flex-col gap-1.5"
         >
           <NavLink
             to="/clinics/smilecare-dental"

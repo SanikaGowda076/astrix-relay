@@ -185,9 +185,9 @@ export function MyAppointments() {
 
         {/* OTP Verification Gate */}
         {!isOtpVerified ? (
-          <div className="rounded-[8px] border border-border bg-surface p-6 max-w-xl space-y-4">
+          <div className="rounded-[14px] glass-surface p-6 max-w-xl space-y-4">
             <div className="flex items-start gap-3">
-              <div className="h-9 w-9 rounded-[6px] border border-accent-border bg-accent-soft text-accent flex items-center justify-center shrink-0">
+              <div className="h-9 w-9 rounded-full border border-accent-border bg-[#DCEEF5] text-accent flex items-center justify-center shrink-0">
                 <Lock className="w-4 h-4" />
               </div>
               <div>
@@ -206,7 +206,7 @@ export function MyAppointments() {
               <select
                 value={clinicSlug}
                 onChange={(e) => setClinicSlug(e.target.value)}
-                className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-3 text-sm text-ink focus:outline-none focus:border-accent"
+                className="w-full h-9 rounded-[14px] glass-input px-3 text-sm text-ink focus:outline-none focus:border-accent"
               >
                 <option value="smilecare-dental">SmileCare Dental Clinic</option>
                 <option value="harbour-family">Harbour Family Clinic</option>
@@ -224,7 +224,7 @@ export function MyAppointments() {
         ) : (
           <div className="space-y-5">
             {/* Lookup Reference & Filter Bar */}
-            <div className="rounded-[8px] border border-border bg-surface p-4 space-y-3">
+            <div className="rounded-[14px] glass-surface p-4 space-y-3">
               <form
                 onSubmit={handleAddAppointmentId}
                 className="flex flex-col sm:flex-row gap-2.5 items-end"
@@ -285,7 +285,7 @@ export function MyAppointments() {
                 <Skeleton className="h-44 w-full" />
               </div>
             ) : filteredAppointments.length === 0 ? (
-              <div className="rounded-[8px] border border-dashed border-border-strong bg-surface p-8 text-center space-y-2">
+              <div className="rounded-[14px] glass-surface border-dashed border-accent-border p-8 text-center space-y-2">
                 <p className="text-sm font-medium text-ink">No appointments match this view</p>
                 <p className="text-xs text-ink-muted">
                   Book a new appointment or enter an existing <code className="font-mono">apt_...</code>{' '}
@@ -328,7 +328,7 @@ export function MyAppointments() {
                     <PolicyNote />
 
                     {(offersQuery.data || []).length > 0 && (
-                      <div className="rounded-[8px] border border-warning-border bg-warning-soft p-4 space-y-3">
+                      <div className="rounded-[14px] glass-surface border-warning-border bg-warning-soft p-4 space-y-3">
                         <div className="flex items-start gap-2">
                           <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                           <div>
@@ -344,7 +344,7 @@ export function MyAppointments() {
                         {(offersQuery.data || []).map((offer) => (
                           <div
                             key={offer.offer_id}
-                            className="rounded-[6px] border border-border bg-surface p-3 flex items-center justify-between gap-2 text-xs"
+                            className="rounded-[14px] border border-border bg-white/80 p-3 flex items-center justify-between gap-2 text-xs"
                           >
                             <div>
                               <p className="font-medium text-ink">
@@ -374,7 +374,7 @@ export function MyAppointments() {
                       </div>
                     )}
 
-                    <div className="rounded-[8px] border border-border bg-surface p-4 space-y-3">
+                    <div className="rounded-[14px] glass-surface p-4 space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <History className="w-4 h-4 text-accent" />
@@ -396,7 +396,7 @@ export function MyAppointments() {
                           {(historyQuery.data || []).map((ev, idx) => (
                             <div
                               key={`${ev.created_at}-${idx}`}
-                              className="rounded-[6px] border border-border bg-canvas p-2.5 text-xs space-y-1"
+                              className="rounded-[14px] border border-divider bg-white/55 p-2.5 text-xs space-y-1"
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <Badge tone="neutral">{ev.event_type}</Badge>

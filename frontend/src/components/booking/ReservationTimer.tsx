@@ -28,19 +28,19 @@ export const ReservationTimer = React.memo(function ReservationTimer({
   return (
     <div
       className={cn(
-        'rounded-[12px] border px-4 py-3 flex flex-wrap items-center justify-between gap-3 transition-all duration-200 ease-out',
+        'rounded-[14px] glass-surface px-4 py-3 flex flex-wrap items-center justify-between gap-3 transition-all duration-200 ease-out',
         entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1',
         isExpired
           ? 'border-danger-border bg-danger-soft text-ink'
           : isUrgent
             ? 'border-warning-border bg-warning-soft text-ink'
-            : 'border-accent-border bg-accent-soft text-ink',
+            : 'border-accent-border bg-[#DCEEF5]/80 text-ink',
       )}
     >
       <div className="flex items-center gap-2.5">
         <div
           className={cn(
-            'h-8 w-8 rounded-[6px] border flex items-center justify-center shrink-0 bg-surface',
+            'h-8 w-8 rounded-full border flex items-center justify-center shrink-0 bg-white/85',
             isExpired
               ? 'border-danger-border text-danger'
               : isUrgent

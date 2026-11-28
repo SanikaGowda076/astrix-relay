@@ -38,10 +38,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error) || undefined}
             aria-describedby={error || hint ? hintId : undefined}
             className={cn(
-              'w-full h-9 rounded-[6px] border border-border-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle transition-colors duration-100',
-              'hover:border-ink-muted/60',
+              'w-full h-9 rounded-[14px] glass-input px-3 text-sm text-ink placeholder:text-ink-subtle transition-colors duration-100',
+              'hover:border-accent-border',
               'focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/25',
-              'disabled:bg-surface-muted disabled:text-ink-subtle disabled:border-border disabled:cursor-not-allowed',
+              'disabled:bg-white/45 disabled:text-ink-subtle disabled:border-border disabled:cursor-not-allowed',
               leftAddon && 'pl-9',
               rightAddon && 'pr-9',
               error && 'border-danger focus:border-danger focus:ring-danger/25',

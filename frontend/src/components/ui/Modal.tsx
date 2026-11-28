@@ -49,11 +49,11 @@ export function Modal({
     >
       <div
         className={cn(
-          'w-full rounded-[12px] border border-border-strong bg-surface shadow-elevated overflow-hidden',
+          'w-full rounded-[14px] glass-surface shadow-elevated overflow-hidden',
           maxWidthMap[size],
         )}
       >
-        <div className="flex items-start justify-between gap-4 px-5 py-3.5 border-b border-border bg-surface">
+        <div className="flex items-start justify-between gap-4 px-5 py-3.5 border-b border-divider bg-white/40">
           <div>
             <h2 className="font-serif text-lg font-semibold text-ink leading-snug">{title}</h2>
             {subtitle && <p className="text-xs text-ink-muted mt-0.5">{subtitle}</p>}
@@ -62,14 +62,14 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-[6px] p-1.5 text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-full p-1.5 text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
         <div className="px-5 py-4 max-h-[75vh] overflow-y-auto scrollbar-thin">{children}</div>
         {footer && (
-          <div className="px-5 py-3 border-t border-border bg-canvas flex items-center justify-end gap-2">
+          <div className="px-5 py-3 border-t border-divider bg-white/40 flex items-center justify-end gap-2">
             {footer}
           </div>
         )}

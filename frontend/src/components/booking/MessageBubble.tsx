@@ -54,7 +54,7 @@ export const MessageBubble = React.memo(function MessageBubble({
       <div className="space-y-1.5">
         <div
           role="alert"
-          className="rounded-[8px] border border-danger-border bg-danger-soft p-3.5 text-xs text-ink space-y-1.5"
+          className="rounded-[14px] border border-danger-border bg-danger-soft backdrop-blur-[12px] p-3.5 text-xs text-ink space-y-1.5"
         >
           <div className="flex items-center gap-2 font-semibold text-danger">
             <AlertOctagon className="w-4 h-4 shrink-0" />
@@ -72,7 +72,7 @@ export const MessageBubble = React.memo(function MessageBubble({
   return (
     <div className={cn('flex gap-2.5', isUser ? 'justify-end' : 'justify-start')}>
       {!isUser && (
-        <div className="h-7 w-7 rounded-[6px] border border-accent-border bg-accent-soft text-accent flex items-center justify-center shrink-0 mt-0.5">
+        <div className="h-7 w-7 rounded-full border border-accent-border bg-[#DCEEF5] text-accent flex items-center justify-center shrink-0 mt-0.5">
           <Bot className="w-3.5 h-3.5" />
         </div>
       )}
@@ -80,33 +80,33 @@ export const MessageBubble = React.memo(function MessageBubble({
       <div className={cn('max-w-[88%]', isUser && 'flex flex-col items-end')}>
         <div
           className={cn(
-            'rounded-[8px] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed border',
+            'rounded-[14px] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed border shadow-sm',
             isUser
-              ? 'bg-accent border-accent text-white'
-              : 'bg-surface border-border text-ink',
+              ? 'btn-primary-gradient border-transparent text-white'
+              : 'glass-surface text-ink',
           )}
         >
           <p className="whitespace-pre-line">{message.content}</p>
 
           {message.intent && (
-            <div className="mt-2 pt-2 border-t border-border flex flex-wrap gap-1.5 text-[11px]">
+            <div className="mt-2 pt-2 border-t border-divider flex flex-wrap gap-1.5 text-[11px]">
               {message.intent.service_query && (
-                <span className="rounded-[4px] border border-border bg-surface-muted/70 px-2 py-0.5 text-ink-muted">
+                <span className="rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent">
                   {formatServicePill(message.intent.service_query)}
                 </span>
               )}
               {message.intent.doctor_query && (
-                <span className="rounded-[4px] border border-border bg-surface-muted/70 px-2 py-0.5 text-ink-muted">
+                <span className="rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent">
                   {message.intent.doctor_query}
                 </span>
               )}
               {message.intent.date_preference && (
-                <span className="rounded-[4px] border border-border bg-surface-muted/70 px-2 py-0.5 text-ink-muted">
+                <span className="rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent">
                   {formatDatePill(message.intent.date_preference.value)}
                 </span>
               )}
               {message.intent.time_window?.start_local && (
-                <span className="rounded-[4px] border border-border bg-surface-muted/70 px-2 py-0.5 text-ink-muted">
+                <span className="rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent">
                   {formatWindowPill(
                     message.intent.time_window.start_local,
                     message.intent.time_window.end_local,
@@ -114,14 +114,14 @@ export const MessageBubble = React.memo(function MessageBubble({
                 </span>
               )}
               {message.intent.maximum_fee_minor && (
-                <span className="rounded-[4px] border border-border bg-surface-muted/70 px-2 py-0.5 text-ink-muted">
+                <span className="rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent">
                   Up to ₹{Math.round(message.intent.maximum_fee_minor / 100)}
                 </span>
               )}
               {message.intent.accessibility_requirements.map((req) => (
                 <span
                   key={req}
-                  className="rounded-[4px] border border-border bg-surface-muted/70 px-2 py-0.5 text-ink-muted"
+                  className="rounded-full border border-accent-border bg-[#DCEEF5] px-2 py-0.5 text-accent"
                 >
                   {formatServicePill(req.replace(/_/g, ' '))}
                 </span>
@@ -138,7 +138,7 @@ export const MessageBubble = React.memo(function MessageBubble({
       </div>
 
       {isUser && (
-        <div className="h-7 w-7 rounded-[6px] border border-border bg-surface-muted text-ink-muted flex items-center justify-center shrink-0 mt-0.5">
+        <div className="h-7 w-7 rounded-full border border-border bg-white/80 text-ink-muted flex items-center justify-center shrink-0 mt-0.5">
           <User className="w-3.5 h-3.5" />
         </div>
       )}

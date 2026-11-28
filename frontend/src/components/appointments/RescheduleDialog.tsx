@@ -128,7 +128,7 @@ export function RescheduleDialog({
             <select
               value={clinicSlug}
               onChange={(e) => setClinicSlug(e.target.value)}
-              className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
+              className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
             >
               <option value="smilecare-dental">SmileCare Dental</option>
               <option value="harbour-family">Harbour Family Clinic</option>
@@ -139,7 +139,7 @@ export function RescheduleDialog({
             <select
               value={selectedServiceId}
               onChange={(e) => setSelectedServiceId(e.target.value)}
-              className="w-full h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
+              className="w-full h-9 rounded-[14px] glass-input px-2.5 text-sm text-ink focus:outline-none focus:border-accent"
             >
               {services.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -177,7 +177,7 @@ export function RescheduleDialog({
         />
 
         {quote && (
-          <div className="rounded-[8px] border border-accent-border bg-accent-soft p-3.5 text-xs space-y-2">
+          <div className="rounded-[14px] border border-accent-border bg-[#DCEEF5]/75 p-3.5 text-xs space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-ink">Reschedule Fee &amp; Time Quote</span>
               <Badge tone={quote.fee_difference_minor === 0 ? 'success' : 'warning'}>
@@ -197,7 +197,7 @@ export function RescheduleDialog({
         {error && (
           <p
             role="alert"
-            className="rounded-[6px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
+            className="rounded-[14px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
           >
             {error}
           </p>

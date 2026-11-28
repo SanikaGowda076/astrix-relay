@@ -266,11 +266,11 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
           onSelectDate(todayIso);
         }}
         className={cn(
-          'min-h-[34px] rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors',
+          'min-h-[34px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           displayedDateForChips === todayIso
-            ? 'border-accent bg-accent text-white'
-            : 'border-border-strong bg-surface text-ink hover:bg-surface-muted',
+            ? 'btn-primary-gradient border-transparent text-white shadow-sm'
+            : 'border-accent-border bg-white/75 text-ink hover:bg-white',
         )}
       >
         Today
@@ -284,11 +284,11 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
           onSelectDate(tomorrowIso);
         }}
         className={cn(
-          'min-h-[34px] rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors',
+          'min-h-[34px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           displayedDateForChips === tomorrowIso
-            ? 'border-accent bg-accent text-white'
-            : 'border-border-strong bg-surface text-ink hover:bg-surface-muted',
+            ? 'btn-primary-gradient border-transparent text-white shadow-sm'
+            : 'border-accent-border bg-white/75 text-ink hover:bg-white',
         )}
       >
         Tomorrow
@@ -304,11 +304,11 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
           });
         }}
         className={cn(
-          'min-h-[34px] inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors',
+          'min-h-[34px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           datePickerOpen || isCustomDate
-            ? 'border-accent bg-accent text-white'
-            : 'border-border-strong bg-surface text-ink hover:bg-surface-muted',
+            ? 'btn-primary-gradient border-transparent text-white shadow-sm'
+            : 'border-accent-border bg-white/75 text-ink hover:bg-white',
         )}
       >
         <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -324,7 +324,7 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
           onChange={(e) => {
             if (e.target.value) onSelectDate(e.target.value);
           }}
-          className="h-[34px] rounded-[6px] border border-border-strong bg-surface px-2.5 text-xs text-ink focus:outline-none focus:border-accent"
+          className="h-[34px] rounded-[14px] glass-input px-2.5 text-xs text-ink focus:outline-none focus:border-accent"
         />
       )}
     </div>
@@ -333,7 +333,7 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
   const hasAnyResults = entriesByDay.size > 0;
 
   return (
-    <div className="rounded-[12px] border border-border bg-surface p-5 space-y-4 lg:min-h-[520px] flex flex-col transition-all duration-200">
+    <div className="rounded-[14px] glass-surface p-5 space-y-4 lg:min-h-[520px] flex flex-col transition-all duration-200">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="font-serif text-base font-semibold text-ink">Available times</h2>
@@ -375,13 +375,13 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
       {quickDateChips}
 
       {filtersOpen && filtersContent && (
-        <div className="rounded-[8px] border border-border bg-canvas p-3.5 space-y-3 transition-all duration-200">
+        <div className="rounded-[14px] border border-divider bg-white/55 p-3.5 space-y-3 transition-all duration-200">
           {filtersContent}
         </div>
       )}
 
       {error && (
-        <div className="rounded-[8px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger">
+        <div className="rounded-[14px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger">
           {error}
         </div>
       )}
@@ -393,14 +393,14 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
           <Skeleton className="h-12 w-full" />
         </div>
       ) : !hasSearched && !hasAnyResults ? (
-        <div className="rounded-[8px] border border-dashed border-border-strong bg-canvas px-4 py-10 text-center space-y-2 flex-1 flex flex-col items-center justify-center">
+        <div className="rounded-[14px] border border-dashed border-accent-border bg-white/45 px-4 py-10 text-center space-y-2 flex-1 flex flex-col items-center justify-center">
           <Calendar className="w-5 h-5 text-accent mx-auto" />
           <p className="text-xs font-medium text-ink-muted">
             Ask in chat or pick a date to see open times.
           </p>
         </div>
       ) : !hasAnyResults ? (
-        <div className="rounded-[8px] border border-dashed border-border-strong bg-canvas px-4 py-10 text-center space-y-2 flex-1 flex flex-col items-center justify-center">
+        <div className="rounded-[14px] border border-dashed border-accent-border bg-white/45 px-4 py-10 text-center space-y-2 flex-1 flex flex-col items-center justify-center">
           <Calendar className="w-5 h-5 text-ink-subtle mx-auto" />
           <p className="text-xs font-medium text-ink-muted">
             No open times found. Try another date.
@@ -430,13 +430,13 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
                   disabled={!hasSlots}
                   onClick={() => setSelectedDayTab(day)}
                   className={cn(
-                    'flex-1 min-w-[104px] rounded-[8px] border px-3 py-2 text-left transition-colors',
+                    'flex-1 min-w-[104px] rounded-[14px] border px-3 py-2 text-left transition-colors',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                     !hasSlots
-                      ? 'border-border bg-canvas text-ink-subtle opacity-65 cursor-not-allowed'
+                      ? 'border-divider bg-white/40 text-ink-subtle opacity-65 cursor-not-allowed'
                       : isSelected
-                        ? 'border-accent bg-accent-soft text-accent'
-                        : 'border-border-strong bg-surface text-ink hover:bg-canvas',
+                        ? 'border-accent bg-[#DCEEF5] text-accent shadow-sm'
+                        : 'border-border bg-white/75 text-ink hover:bg-white',
                   )}
                 >
                   <span className="block text-xs font-semibold whitespace-nowrap">
@@ -504,11 +504,11 @@ export const FlexMapGrid = React.memo(function FlexMapGrid({
                         disabled={holding}
                         onClick={() => onSelectSlot(slot, alt)}
                         className={cn(
-                          'min-h-[38px] rounded-[6px] border px-3 py-2 text-left transition-colors',
+                          'min-h-[38px] rounded-[14px] border px-3 py-2 text-left transition-colors',
                           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                           selected
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-border-strong bg-surface text-ink hover:border-accent hover:bg-accent-soft/40',
+                            ? 'btn-primary-gradient border-transparent text-white shadow-sm'
+                            : 'glass-input text-ink hover:border-accent hover:bg-white',
                         )}
                       >
                         <div className="flex items-center justify-between gap-1.5">

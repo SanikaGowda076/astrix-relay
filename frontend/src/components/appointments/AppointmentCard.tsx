@@ -40,14 +40,14 @@ export function AppointmentCard({
 
   return (
     <div
-      className={`rounded-[12px] border bg-surface p-5 space-y-4 transition-colors shadow-card ${
-        isSelected ? 'border-accent' : 'border-border'
+      className={`rounded-[14px] glass-surface p-5 space-y-4 transition-colors ${
+        isSelected ? 'border-accent ring-1 ring-accent/40' : ''
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-accent bg-accent-soft border border-accent-border px-2 py-0.5 rounded-[6px]">
+            <span className="font-mono text-xs font-semibold text-accent bg-[#DCEEF5] border border-accent-border px-2.5 py-0.5 rounded-full">
               {appointment.public_id}
             </span>
             <Badge tone={statusMeta.tone} dot>
@@ -71,7 +71,7 @@ export function AppointmentCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[6px] bg-canvas border border-border p-3.5 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[14px] bg-white/55 border border-divider p-3.5 text-xs">
         <div className="flex items-center gap-2.5">
           <Calendar className="w-4 h-4 text-accent shrink-0" />
           <div>
@@ -99,11 +99,11 @@ export function AppointmentCard({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border">
+      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-divider">
         <a
           href={appointmentsApi.calendarIcsUrl(appointment.public_id)}
           download={`appointment_${appointment.public_id}.ics`}
-          className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-surface-muted transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-accent-border bg-surface backdrop-blur-[12px] px-3 py-1.5 text-xs font-medium text-ink hover:bg-white shadow-sm transition-colors"
         >
           <Download className="w-3.5 h-3.5 text-accent" />
           <span>Add to calendar</span>

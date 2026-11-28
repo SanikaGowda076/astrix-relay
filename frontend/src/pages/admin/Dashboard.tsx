@@ -3,6 +3,7 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
+  Legend,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -32,6 +33,16 @@ import { getActiveClinicId } from '@/lib/auth';
 import { formatDateTime, formatMoney } from '@/lib/format';
 
 type TaskSortKey = 'created_at' | 'task_type' | 'status';
+
+const SHORT_DAY_FMT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+});
+
+function formatShortDay(isoDay: string): string {
+  const d = new Date(`${isoDay}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? isoDay : SHORT_DAY_FMT.format(d);
+}
 
 export function Dashboard() {
   const { pushToast } = useToast();
@@ -146,12 +157,12 @@ export function Dashboard() {
               return (
                 <div
                   key={kpi.label}
-                  className="rounded-[8px] border border-border bg-surface p-4 space-y-2"
+                  className="rounded-[14px] glass-surface p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-ink-muted">{kpi.label}</span>
                     <div
-                      className={`h-7 w-7 rounded-[6px] border flex items-center justify-center ${kpi.tone}`}
+                      className={`h-7 w-7 rounded-full border flex items-center justify-center ${kpi.tone}`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                     </div>
@@ -164,34 +175,37 @@ export function Dashboard() {
         ) : null}
 
         {/* Bookings & Activity Over Time (Recharts) */}
-        <section className="rounded-[8px] border border-border bg-surface p-5 space-y-3">
+        <section className="rounded-[14px] glass-surface p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-serif text-base font-semibold text-ink">
                 Bookings &amp; Session Activity Over Time
               </h2>
               <p className="text-xs text-ink-muted">
-                Daily confirmed bookings and session transitions from clinic audit events
+                Confirmed bookings and booking activity per day
               </p>
             </div>
-            <Badge tone="neutral">{chartData.length} day(s)</Badge>
+            <Badge tone="neutral">
+              {chartData.length === 1 ? '1 day' : `${chartData.length} days`}
+            </Badge>
           </div>
 
           {auditQuery.isLoading ? (
             <Skeleton className="h-52 w-full" />
           ) : chartData.length === 0 ? (
-            <div className="h-44 rounded-[6px] border border-dashed border-border-strong bg-canvas flex items-center justify-center text-xs text-ink-muted">
+            <div className="h-44 rounded-[14px] border border-dashed border-accent-border bg-white/45 flex items-center justify-center text-xs text-ink-muted">
               No booking or transition events recorded yet for this clinic.
             </div>
           ) : (
-            <div className="h-56 w-full">
+            <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                  <CartesianGrid stroke="#cfe3e3" strokeDasharray="3 3" vertical={false} />
+                  <CartesianGrid stroke="#d6e9f2" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="day"
+                    tickFormatter={formatShortDay}
                     tick={{ fontSize: 11, fill: '#3e5c62' }}
-                    axisLine={{ stroke: '#cfe3e3' }}
+                    axisLine={{ stroke: '#d6e9f2' }}
                     tickLine={false}
                   />
                   <YAxis
@@ -201,29 +215,39 @@ export function Dashboard() {
                     tickLine={false}
                   />
                   <Tooltip
+                    labelFormatter={(label) => formatShortDay(String(label))}
                     contentStyle={{
-                      backgroundColor: '#f6fbfb',
-                      borderColor: '#b4d1d1',
-                      borderRadius: '10px',
+                      backgroundColor: 'rgba(255,255,255,0.9)',
+                      borderColor: '#b3dfe5',
+                      borderRadius: '14px',
                       fontSize: '12px',
                       color: '#12343b',
                     }}
+                  />
+                  <Legend
+                    iconType="circle"
+                    iconSize={8}
+                    wrapperStyle={{ fontSize: '12px', paddingTop: '8px', color: '#3e5c62' }}
                   />
                   <Area
                     type="monotone"
                     dataKey="transitions"
                     name="Session Events"
-                    stroke="#3e5c62"
-                    fill="#dceeee"
+                    stroke="#0b4a63"
+                    fill="#d6e9f2"
                     strokeWidth={1.5}
+                    dot={{ r: 3.5 }}
+                    activeDot={{ r: 5 }}
                   />
                   <Area
                     type="monotone"
                     dataKey="confirmations"
                     name="Confirmed Bookings"
-                    stroke="#0f766e"
-                    fill="#dff1ef"
+                    stroke="#0e7490"
+                    fill="#dceef5"
                     strokeWidth={2}
+                    dot={{ r: 3.5 }}
+                    activeDot={{ r: 5 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -232,14 +256,14 @@ export function Dashboard() {
         </section>
 
         {/* Sortable Staff Review Queue Table */}
-        <section className="rounded-[8px] border border-border bg-surface p-5 space-y-4">
+        <section className="rounded-[14px] glass-surface p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="font-serif text-base font-semibold text-ink">
                 Staff Review &amp; Escalation Queue
               </h2>
               <p className="text-xs text-ink-muted">
-                Late-payment slot conflicts, uncertain clinic connector writes, and patient handoffs.
+                Bookings that need staff attention, such as late payments or sync problems
               </p>
             </div>
             <Badge tone="neutral">{sortedTasks.length} total</Badge>
@@ -248,11 +272,11 @@ export function Dashboard() {
           {tasksQuery.isLoading ? (
             <Skeleton className="h-44 w-full" />
           ) : sortedTasks.length === 0 ? (
-            <div className="rounded-[6px] border border-dashed border-border-strong bg-canvas p-8 text-center text-xs text-ink-muted">
+            <div className="rounded-[14px] border border-dashed border-accent-border bg-white/45 p-8 text-center text-xs text-ink-muted">
               No staff review tasks queued for this clinic.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-[6px] border border-border">
+            <div className="overflow-x-auto rounded-[14px] border border-divider bg-white/50">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-border bg-canvas text-ink-muted">
                   <tr>

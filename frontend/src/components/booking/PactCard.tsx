@@ -56,11 +56,11 @@ export const PactCard = React.memo(function PactCard({
   return (
     <div
       className={cn(
-        'rounded-[12px] border border-border bg-surface p-5 space-y-4 transition-all duration-200 ease-out',
+        'rounded-[14px] glass-surface p-5 space-y-4 transition-all duration-200 ease-out',
         entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1',
       )}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+      <div className="flex items-center justify-between gap-2 border-b border-divider pb-3">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-accent" />
           <h3 className="font-serif text-base font-semibold text-ink">Your booking summary</h3>
@@ -68,9 +68,13 @@ export const PactCard = React.memo(function PactCard({
         <div className="flex items-center gap-2">
           {/(dental|tooth|teeth|root|crown|clean)/i.test(pact.serviceName || '') && (
             <img
-              src="/images/dental-care.jpg"
-              alt="Dental care consultation"
-              className="h-7 w-10 rounded-[10px] object-cover border border-border shrink-0"
+              src={
+                /(clean|scaling|polish|hygiene)/i.test(pact.serviceName || '')
+                  ? '/images/dental-cleaning.jpg'
+                  : '/images/dental-care.jpg'
+              }
+              alt="Dental care treatment"
+              className="h-7 w-10 rounded-[14px] object-cover object-top border border-border shrink-0"
             />
           )}
           {isConfirmedHold && (
@@ -82,21 +86,21 @@ export const PactCard = React.memo(function PactCard({
       </div>
 
       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-        <div className="rounded-[8px] border border-border bg-canvas p-3">
+        <div className="rounded-[14px] border border-divider bg-white/55 p-3">
           <dt className="text-[11px] text-ink-subtle">Service</dt>
           <dd className="font-medium text-ink mt-0.5 truncate">
             {pact.serviceName || 'Select a service'}
           </dd>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-canvas p-3">
+        <div className="rounded-[14px] border border-divider bg-white/55 p-3">
           <dt className="text-[11px] text-ink-subtle">Doctor</dt>
           <dd className="font-medium text-ink mt-0.5 truncate">
             {pact.doctorName || (pact.allowDoctorChange ? 'Any eligible doctor' : 'Not specified')}
           </dd>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-canvas p-3">
+        <div className="rounded-[14px] border border-divider bg-white/55 p-3">
           <dt className="text-[11px] text-ink-subtle">Time</dt>
           <dd className="font-medium text-ink mt-0.5">
             {pact.slotStartTime
@@ -109,13 +113,13 @@ export const PactCard = React.memo(function PactCard({
           </dd>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-canvas p-3">
+        <div className="rounded-[14px] border border-divider bg-white/55 p-3">
           <dt className="text-[11px] text-ink-subtle">Price</dt>
           <dd className="font-semibold text-ink mt-0.5">{displayPrice}</dd>
         </div>
       </dl>
 
-      <div className="rounded-[8px] border border-border bg-canvas p-3 text-xs text-ink-muted space-y-1">
+      <div className="rounded-[14px] border border-divider bg-white/55 p-3 text-xs text-ink-muted space-y-1">
         <p className="font-medium text-ink">Cancellation policy</p>
         <p className="leading-relaxed">
           {pact.cancellationPolicyText ||

@@ -29,10 +29,10 @@ interface SidebarProps {
 
 export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
   const navContent = (
-    <div className="flex flex-col h-full bg-surface">
-      <div className="h-14 px-4 border-b border-border flex items-center justify-between gap-2.5">
+    <div className="flex flex-col h-full bg-surface backdrop-blur-[12px]">
+      <div className="h-14 px-4 border-b border-divider flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="h-7 w-7 rounded-[6px] bg-accent text-white flex items-center justify-center shrink-0">
+          <div className="h-7 w-7 rounded-[10px] btn-primary-gradient text-white flex items-center justify-center shrink-0">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div className="min-w-0">
@@ -47,7 +47,7 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
             type="button"
             onClick={onCloseMobile}
             aria-label="Close sidebar"
-            className="lg:hidden p-1 rounded-[6px] text-ink-muted hover:text-ink hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="lg:hidden p-1 rounded-[14px] text-ink-muted hover:text-ink hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="w-4 h-4" />
           </button>
@@ -65,11 +65,11 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
               onClick={onCloseMobile}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-xs font-medium transition-colors',
+                  'flex items-center gap-2.5 rounded-[14px] px-2.5 py-2 text-xs font-medium transition-colors',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                   isActive
                     ? 'bg-accent-soft text-accent border border-accent-border'
-                    : 'text-ink-muted hover:text-ink hover:bg-surface-muted border border-transparent',
+                    : 'text-ink-muted hover:text-ink hover:bg-white/60 border border-transparent',
                 )
               }
             >
@@ -80,12 +80,11 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
         })}
       </nav>
 
-      <div className="p-3 border-t border-border">
-        <div className="rounded-[6px] border border-border bg-canvas p-2.5 text-[11px] text-ink-muted space-y-1">
-          <p className="font-medium text-ink">Clinic Isolation Active</p>
+      <div className="p-3 border-t border-divider">
+        <div className="rounded-[14px] border border-border bg-white/55 p-2.5 text-[11px] text-ink-muted space-y-1">
+          <p className="font-medium text-ink">Your clinic&apos;s data only</p>
           <p className="leading-relaxed">
-            Queries are scoped by <code className="font-mono text-[10px]">clinic_id</code> against
-            verified staff memberships.
+            You only see data for the clinic you are signed in to.
           </p>
         </div>
       </div>
@@ -94,7 +93,7 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
 
   return (
     <>
-      <aside className="hidden lg:flex w-60 shrink-0 border-r border-border flex-col">
+      <aside className="relative z-10 hidden lg:flex w-60 shrink-0 border-r border-border flex-col">
         {navContent}
       </aside>
 

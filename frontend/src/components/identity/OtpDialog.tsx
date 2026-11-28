@@ -146,7 +146,7 @@ const OtpTimerRow = React.memo(function OtpTimerRow({
           type="button"
           disabled={requesting}
           onClick={onResend}
-          className="font-medium text-accent hover:underline underline-offset-2 disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[4px]"
+          className="font-medium text-accent hover:underline underline-offset-2 disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[10px]"
         >
           {requesting ? 'Sending...' : 'Resend code'}
         </button>
@@ -201,12 +201,12 @@ const OtpDigitGrid = React.memo(function OtpDigitGrid({
           onKeyDown={(e) => onKeyDown(idx, e)}
           onPaste={onPaste}
           className={cn(
-            'min-w-[44px] min-h-[44px] h-12 w-full rounded-[6px] border text-center font-mono text-lg font-semibold transition-colors',
+            'min-w-[44px] min-h-[44px] h-12 w-full rounded-[14px] glass-input text-center font-mono text-lg font-semibold transition-colors',
             'focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/25',
-            'disabled:bg-surface-muted disabled:text-ink-subtle disabled:cursor-not-allowed',
+            'disabled:bg-white/45 disabled:text-ink-subtle disabled:cursor-not-allowed',
             hasError
-              ? 'border-danger bg-danger-soft/40 text-ink'
-              : 'border-border-strong bg-surface text-ink',
+              ? 'border-danger bg-danger-soft text-ink'
+              : 'border-border text-ink',
           )}
         />
       ))}
@@ -504,7 +504,7 @@ export function OtpDialog({
 
       {step === 'request' ? (
         <form onSubmit={handleRequestOtp} className="space-y-4">
-          <div className="rounded-[6px] border border-accent-border bg-accent-soft p-3 flex items-start gap-2.5 text-xs text-ink">
+          <div className="rounded-[14px] border border-accent-border bg-[#DCEEF5]/75 p-3 flex items-start gap-2.5 text-xs text-ink">
             <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-accent" />
             <p className="text-ink-muted leading-relaxed">
               Your temporary slot hold remains locked while you verify your mobile number.
@@ -532,7 +532,7 @@ export function OtpDialog({
           {localError && (
             <p
               role="alert"
-              className="rounded-[6px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
+              className="rounded-[14px] border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger"
             >
               {localError}
             </p>
@@ -561,7 +561,7 @@ export function OtpDialog({
           </p>
 
           {challenge?._debug_demo_otp && (
-            <div className="rounded-[6px] border border-accent-border bg-accent-soft p-2.5 flex items-center justify-between gap-2">
+            <div className="rounded-[14px] border border-accent-border bg-[#DCEEF5]/75 p-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs text-ink min-w-0">
                 <Badge tone="accent">Demo mode</Badge>
                 <strong className="font-mono tracking-wider text-ink">
@@ -609,7 +609,7 @@ export function OtpDialog({
           {lockedOut && (
             <div
               role="alert"
-              className="rounded-[6px] border border-danger-border bg-danger-soft p-3 flex items-start gap-2 text-xs text-danger"
+              className="rounded-[14px] border border-danger-border bg-danger-soft p-3 flex items-start gap-2 text-xs text-danger"
             >
               <Lock className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{localError || 'Too many incorrect attempts. Please request a new code.'}</span>

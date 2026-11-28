@@ -85,19 +85,19 @@ def health():
 
 
 @app.get("/doctors")
-def list_doctors(auth: None = Header(None, alias="X-API-Key")):
+def list_doctors(auth: Optional[str] = Header(None, alias="X-API-Key")):
     check_auth(auth)
     return list(MOCK_DOCTORS.values())
 
 
 @app.get("/services")
-def list_services(auth: None = Header(None, alias="X-API-Key")):
+def list_services(auth: Optional[str] = Header(None, alias="X-API-Key")):
     check_auth(auth)
     return list(MOCK_SERVICES.values())
 
 
 @app.post("/patients")
-def find_or_create_patient(req: PatientCreateRequest, auth: None = Header(None, alias="X-API-Key")):
+def find_or_create_patient(req: PatientCreateRequest, auth: Optional[str] = Header(None, alias="X-API-Key")):
     check_auth(auth)
     for p in MOCK_PATIENTS.values():
         if p["mobile"] == req.mobile:
@@ -119,7 +119,7 @@ def get_busy_intervals(
     doctor_id: str,
     start_time: str,
     end_time: str,
-    auth: None = Header(None, alias="X-API-Key"),
+    auth: Optional[str] = Header(None, alias="X-API-Key"),
     x_simulate_failure: Optional[str] = Header(None),
 ):
     check_auth(auth)
@@ -139,7 +139,7 @@ def get_busy_intervals(
 @app.post("/holds")
 def create_hold(
     req: HoldRequest,
-    auth: None = Header(None, alias="X-API-Key"),
+    auth: Optional[str] = Header(None, alias="X-API-Key"),
     x_simulate_failure: Optional[str] = Header(None),
 ):
     check_auth(auth)
@@ -160,7 +160,7 @@ def create_hold(
 
 
 @app.delete("/holds/{hold_reference}")
-def release_hold(hold_reference: str, auth: None = Header(None, alias="X-API-Key")):
+def release_hold(hold_reference: str, auth: Optional[str] = Header(None, alias="X-API-Key")):
     check_auth(auth)
     if hold_reference in MOCK_HOLDS:
         del MOCK_HOLDS[hold_reference]
@@ -171,7 +171,7 @@ def release_hold(hold_reference: str, auth: None = Header(None, alias="X-API-Key
 @app.post("/appointments")
 def create_appointment(
     req: AppointmentCreateRequest,
-    auth: None = Header(None, alias="X-API-Key"),
+    auth: Optional[str] = Header(None, alias="X-API-Key"),
     x_simulate_failure: Optional[str] = Header(None),
 ):
     check_auth(auth)
@@ -213,7 +213,7 @@ def create_appointment(
 
 
 @app.get("/appointments/{appointment_id}")
-def get_appointment(appointment_id: str, auth: None = Header(None, alias="X-API-Key")):
+def get_appointment(appointment_id: str, auth: Optional[str] = Header(None, alias="X-API-Key")):
     check_auth(auth)
     if appointment_id not in MOCK_APPOINTMENTS:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Appointment not found")
@@ -221,7 +221,7 @@ def get_appointment(appointment_id: str, auth: None = Header(None, alias="X-API-
 
 
 @app.get("/appointments/by-reference/{client_reference}")
-def get_appointment_by_reference(client_reference: str, auth: None = Header(None, alias="X-API-Key")):
+def get_appointment_by_reference(client_reference: str, auth: Optional[str] = Header(None, alias="X-API-Key")):
     check_auth(auth)
     if client_reference not in MOCK_APPOINTMENTS_BY_REF:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Appointment not found for client reference")
@@ -233,7 +233,7 @@ def get_appointment_by_reference(client_reference: str, auth: None = Header(None
 def reschedule_appointment(
     appointment_id: str,
     payload: Dict[str, str],
-    auth: None = Header(None, alias="X-API-Key"),
+    auth: Optional[str] = Header(None, alias="X-API-Key"),
     x_simulate_failure: Optional[str] = Header(None),
 ):
     check_auth(auth)
@@ -252,7 +252,7 @@ def reschedule_appointment(
 @app.post("/appointments/{appointment_id}/cancel")
 def cancel_appointment(
     appointment_id: str,
-    auth: None = Header(None, alias="X-API-Key"),
+    auth: Optional[str] = Header(None, alias="X-API-Key"),
     x_simulate_failure: Optional[str] = Header(None),
 ):
     check_auth(auth)

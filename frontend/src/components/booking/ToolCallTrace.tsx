@@ -25,7 +25,7 @@ export function ToolCallTrace({
   return (
     <div
       className={cn(
-        'rounded-[6px] border border-border bg-canvas text-[11px]',
+        'rounded-[14px] border border-divider bg-white/55 text-[11px]',
         compact ? 'px-2.5 py-1.5 mt-1.5' : 'px-3 py-2',
       )}
     >
@@ -33,7 +33,7 @@ export function ToolCallTrace({
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
-        className="w-full flex items-center justify-between gap-2 text-left text-ink-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[4px]"
+        className="w-full flex items-center justify-between gap-2 text-left text-ink-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[14px]"
       >
         <span className="inline-flex items-center gap-1.5 min-w-0">
           <Terminal className="w-3 h-3 text-ink-subtle shrink-0" />
@@ -46,14 +46,14 @@ export function ToolCallTrace({
       </button>
 
       {expanded && (
-        <div className="mt-2 pt-2 border-t border-border space-y-2">
+        <div className="mt-2 pt-2 border-t border-divider space-y-2">
           {traces.map((trace) => (
             <div key={trace.id} className="space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono font-semibold text-ink">{trace.toolName}</span>
                 <span
                   className={cn(
-                    'rounded-[4px] border px-1.5 py-0.5 text-[10px] font-medium uppercase',
+                    'rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase',
                     trace.status === 'ok'
                       ? 'border-success-border bg-success-soft text-success'
                       : trace.status === 'warning'
@@ -66,7 +66,7 @@ export function ToolCallTrace({
               </div>
               <p className="text-ink-muted">{trace.summary}</p>
               {trace.payload && (
-                <pre className="overflow-x-auto rounded-[6px] border border-border bg-surface p-2 font-mono text-[10px] text-ink">
+                <pre className="overflow-x-auto rounded-[14px] border border-divider bg-white/80 p-2 font-mono text-[10px] text-ink">
                   {JSON.stringify(trace.payload, null, 2)}
                 </pre>
               )}

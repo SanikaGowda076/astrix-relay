@@ -31,8 +31,8 @@ export function PaymentSummary({
   const currency = order?.currency ?? hold?.currency ?? slot?.currency ?? 'INR';
 
   return (
-    <div className="rounded-[12px] border border-border bg-surface p-5 space-y-3.5">
-      <div className="flex items-start justify-between gap-3 border-b border-border pb-2.5">
+    <div className="rounded-[14px] glass-surface p-5 space-y-3.5">
+      <div className="flex items-start justify-between gap-3 border-b border-divider pb-2.5">
         <div>
           <p className="text-[11px] font-medium text-ink-subtle">Payment Checkout</p>
           <h3 className="font-serif text-base font-semibold text-ink mt-0.5">
@@ -48,7 +48,7 @@ export function PaymentSummary({
       </div>
 
       {hold && (
-        <div className="rounded-[6px] border border-border bg-canvas p-3 text-xs space-y-1.5">
+        <div className="rounded-[14px] border border-divider bg-white/55 p-3 text-xs space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-ink-muted">Reserved Slot</span>
             <span className="font-medium text-ink">
@@ -59,7 +59,7 @@ export function PaymentSummary({
             <span className="text-ink-muted">Hold Reference</span>
             <span className="font-mono text-ink">{hold.hold_id}</span>
           </div>
-          <div className="flex items-center justify-between border-t border-border pt-1.5 mt-1.5">
+          <div className="flex items-center justify-between border-t border-divider pt-1.5 mt-1.5">
             <span className="font-medium text-ink">Total Due</span>
             <span className="text-sm font-semibold text-accent">
               {formatMoney(feeMinor, currency)}
@@ -83,7 +83,7 @@ export function PaymentSummary({
         </Button>
       ) : (
         <div className="space-y-2.5">
-          <div className="rounded-[6px] border border-accent-border bg-accent-soft p-3 text-xs space-y-1">
+          <div className="rounded-[14px] border border-accent-border bg-[#DCEEF5]/75 p-3 text-xs space-y-1">
             <div className="flex items-center justify-between gap-2">
               <span className="text-ink-muted">Order ID</span>
               <span className="font-mono font-semibold text-ink">{order.order_id}</span>

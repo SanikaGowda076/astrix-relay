@@ -15,21 +15,21 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-[#F6FBFB] border border-accent hover:bg-accent-hover active:bg-accent-active',
+    'btn-primary-gradient text-white border border-transparent shadow-sm hover:shadow',
   secondary:
-    'bg-surface-muted text-ink border border-border hover:border-border-strong hover:bg-[#cfe6e6] active:bg-[#c3dede]',
+    'bg-surface backdrop-blur-[12px] text-accent border border-accent/55 hover:bg-white/90 hover:border-accent shadow-sm',
   outline:
-    'bg-surface text-ink border border-border-strong hover:bg-surface-muted active:bg-[#cfe6e6]',
+    'bg-surface backdrop-blur-[12px] text-ink border border-accent-border hover:bg-white/90 hover:border-accent shadow-sm',
   ghost:
-    'bg-transparent text-ink-muted border border-transparent hover:text-ink hover:bg-surface-muted active:bg-[#cfe6e6]',
+    'bg-transparent text-ink-muted border border-transparent hover:text-ink hover:bg-white/60 active:bg-surface-muted',
   danger:
-    'bg-danger text-[#F6FBFB] border border-danger hover:bg-[#a62626] active:bg-[#8d1f1f]',
+    'bg-danger text-white border border-danger hover:bg-[#a62626] active:bg-[#8d1f1f] shadow-sm',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-2.5 text-xs rounded-[10px] gap-1.5',
-  md: 'h-9 px-3.5 text-sm rounded-[10px] gap-2',
-  lg: 'h-10 px-4 text-sm rounded-[12px] gap-2',
+  sm: 'h-8 px-3 text-xs rounded-full gap-1.5',
+  md: 'h-9 px-4 text-sm rounded-full gap-2',
+  lg: 'h-10 px-5 text-sm rounded-full gap-2',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

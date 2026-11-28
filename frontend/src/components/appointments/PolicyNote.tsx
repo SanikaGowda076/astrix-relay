@@ -12,7 +12,7 @@ export function PolicyNote({
   text,
 }: PolicyNoteProps) {
   return (
-    <div className="rounded-[8px] border border-accent-border bg-accent-soft p-3.5 flex items-start gap-2.5 text-xs text-ink">
+    <div className="rounded-[14px] border border-accent-border bg-[#DCEEF5]/80 backdrop-blur-[12px] p-3.5 flex items-start gap-2.5 text-xs text-ink shadow-sm">
       <ShieldCheck className="w-4 h-4 text-accent shrink-0 mt-0.5" />
       <div>
         <p className="font-semibold">Booking Policy Protection</p>

@@ -79,7 +79,7 @@ export function AuditLog() {
             <select
               value={actorFilter}
               onChange={(e) => setActorFilter(e.target.value)}
-              className="h-9 rounded-[6px] border border-border-strong bg-surface px-2.5 text-xs font-medium text-ink"
+              className="h-9 rounded-[14px] glass-input px-2.5 text-xs font-medium text-ink"
             >
               <option value="ALL">All Actors</option>
               {actorTypes.map((actor) => (
@@ -101,7 +101,7 @@ export function AuditLog() {
           </Button>
         </div>
 
-        <div className="rounded-[8px] border border-border bg-surface overflow-x-auto">
+        <div className="rounded-[14px] glass-surface overflow-x-auto">
           {auditQuery.isLoading ? (
             <div className="p-4 space-y-2.5">
               <Skeleton className="h-9 w-full" />
